@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Profile</title>
+  <link rel="stylesheet" href="/profile.css">
+  <style>
+    /* Стили для модального окна */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .modal button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .modal button:hover {
+      background-color: #45a049;
+    }
+
+    .modal-close {
+      background-color: #f44336;
+    }
+
+    .modal-close:hover {
+      background-color: #d32f2f;
+    }
+
+    /* Стили для кнопок */
+    .btn {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="left-panel">
+      <button id="sendMessageBtn" class="btn">Send Message to Admin</button>
+    </div>
+
+    <div class="right-panel">
+      <a href="/settings" class="btn">Profile Settings</a>
+    </div>
+  </div>
+
+  <div class="profile-content">
+    <h1>Welcome, <%= username %>!</h1>
+    <img src="<%= imageUrl %>" alt="User Avatar" class="avatar">
+  </div>
+
+  <div id="messageModal" class="modal">
+    <div class="modal-content">
+      <h2>Send a Message to Admin</h2>
+      <p>Provide the link:</p>
+      <input type="text" id="messageInput" placeholder="Enter link here" style="width: 100%; padding: 10px; margin-bottom: 15px;">
+      <br>
+      <button id="sendMessage" class="btn">Send Message</button>
+      <button id="closeModal" class="modal-close btn">Close</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('sendMessageBtn').addEventListener('click', () => {
+      document.getElementById('messageModal').style.display = 'flex';
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => {
+      document.getElementById('messageModal').style.display = 'none';
+    });
+
+    document.getElementById('sendMessage').addEventListener('click', () => {
+      const message = document.getElementById('messageInput').value;
+      
+      if (message) {
+        fetch('/visit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: `message=${encodeURIComponent(message)}`
+        })
+        .then(response => response.text())
+        .then(data => {
+          alert(`Message sent to Admin: ${data}`);
+          document.getElementById('messageModal').style.display = 'none';
+        })
+        .catch(error => {
+          console.error('Error sending message:', error);
+          alert('Error sending message');
+        });
+      } else {
+        alert('Please provide a link to send.');
+      }
+    });
+  </script>
+</body>
+</html>

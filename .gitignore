@@ -1,0 +1,11 @@
+# Ignore locally generated/runtime artifacts
+node_modules/
+*.db
+.env
+.DS_Store
+.edge-profile/
+REPORT.html
+
+# Uploads and temp files
+xss/go/src/uploads/*
+!xss/go/src/uploads/default.jpg

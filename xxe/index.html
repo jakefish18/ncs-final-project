@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отправка XML</title>
+</head>
+<body>
+    <h2>Введите сообщение</h2>
+    <form id="xmlForm">
+        <textarea id="message" rows="5" cols="40" placeholder="Введите ваше сообщение..."></textarea>
+        <br>
+        <button type="submit">Отправить</button>
+    </form>
+
+    <h3>Ответ сервера:</h3>
+    <div id="response"></div>
+
+    <script>
+        document.getElementById('xmlForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            let messageContent = document.getElementById('message').value;
+            let xmlData = `<?xml version="1.0" encoding="UTF-8"?>
+                <root>
+                    <message>${messageContent}</message>
+                </root>`;
+
+            fetch('process.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/xml'
+                },
+                body: xmlData
+            })
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('response').innerHTML = data;
+            })
+            .catch(error => {
+                document.getElementById('response').innerHTML = 'Ошибка: ' + error;
+            });
+        });
+    </script>
+</body>
+</html>

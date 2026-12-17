@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  go-server:
+    ports:
+      - "8000:8000"
+    build:
+      context: ./go
+    container_name: storage.app.local
+    networks:
+      - app-network
+    volumes:
+      - ./go/src/uploads:/app/uploads 
+    extra_hosts:
+      - "storage.app.local:127.0.0.1"
+
+  bot:
+    ports:
+      - "3000:3000"
+    build:
+      context: ./bot
+    container_name: app.local
+    networks:
+      - app-network
+    depends_on:
+      - go-server
+    extra_hosts:
+      - "app.local:127.0.0.1"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+networks:
+  app-network:
+    driver: bridge
